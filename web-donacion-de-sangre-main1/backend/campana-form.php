@@ -1,7 +1,8 @@
 <?php
 require_once "proteger.php";
-protegerPagina("organizador");
-require_once "conexion.php";
+protegerPagina(["organizador", "administrador"]);
+
+$esAdmin = $_SESSION["rol"] === "administrador" ? 1 : 0;
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     http_response_code(405);
@@ -45,24 +46,24 @@ if ($idCampana !== "") {
     $sql = "UPDATE campanas
             SET nombre = ?, descripcion = ?, lugar = ?, fecha = ?,
                 hora_inicio = ?, hora_fin = ?, estado = ?
-            WHERE id_campana = ? AND id_organizador = ?";
+            WHERE id_campana = ? AND (id_organizador = ? OR ?)";
     $consulta = $conexion->prepare($sql);
     if (!$consulta) {
         die("No se pudo preparar la actualización.");
     }
     $consulta->bind_param(
-        "sssssssii",
+        "sssssssiii",
         $nombre, $descripcion, $lugar, $fecha, $inicio, $fin, $estado,
-        $idCampana, $idOrganizador
+        $idCampana, $idOrganizador, $esAdmin
     );
     if (!$consulta->execute()) {
         die("Error al actualizar la campaña.");
     }
     if ($consulta->affected_rows === 0) {
         $verifica = $conexion->prepare(
-            "SELECT id_campana FROM campanas WHERE id_campana = ? AND id_organizador = ?"
+            "SELECT id_campana FROM campanas WHERE id_campana = ? AND (id_organizador = ? OR ?)"
         );
-        $verifica->bind_param("ii", $idCampana, $idOrganizador);
+        $verifica->bind_param("iii", $idCampana, $idOrganizador, $esAdmin);
         $verifica->execute();
         if ($verifica->get_result()->num_rows === 0) {
             die("Campaña no encontrada o sin permisos.");

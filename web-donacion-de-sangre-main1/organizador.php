@@ -1,11 +1,11 @@
 <?php
 require_once "backend/proteger.php";
-protegerPagina("organizador");
-
-require_once "backend/conexion.php";
+protegerPagina(["organizador", "administrador"]);
+require_once "backend/plantilla-panel.php";
 
 // Obtener el organizador que inició sesión
 $idOrganizador = $_SESSION["id_usuario"];
+$esAdmin = $_SESSION["rol"] === "administrador";
 
 // Consultar sus campañas y cantidad de inscritos
 $sql = "SELECT 
@@ -21,7 +21,7 @@ $sql = "SELECT
         FROM campanas c
         LEFT JOIN asistencias a 
             ON c.id_campana = a.id_campana
-        WHERE c.id_organizador = ?
+        WHERE (c.id_organizador = ? OR ?)
         GROUP BY 
             c.id_campana, c.nombre, c.descripcion,
             c.lugar, c.fecha, c.hora_inicio,
@@ -29,7 +29,8 @@ $sql = "SELECT
         ORDER BY c.fecha ASC";
 
 $consulta = $conexion->prepare($sql);
-$consulta->bind_param("i", $idOrganizador);
+$verTodas = $esAdmin ? 1 : 0;
+$consulta->bind_param("ii", $idOrganizador, $verTodas);
 $consulta->execute();
 
 $resultado = $consulta->get_result();
@@ -67,49 +68,9 @@ foreach ($campanas as $campana) {
 $totalCampanas = count($campanas);
 ?>
 
-<!DOCTYPE html>
-<html lang="es">
-
-<!DOCTYPE html>
-<html lang="es">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex">
-    <title>Panel del organizador | Donar Vida</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-</head>
-
-<body class="panel">
-    <a class="saltar" href="#contenido">Saltar al contenido</a>
-
+<?php inicioPanel("Panel del organizador"); ?>
     <div class="shell">
-        <aside class="side">
-            <div class="side-top">
-                <a class="side-brand" href="index.html" aria-label="Donar Vida, sitio público"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5C12.5 9 6.5 15 6.5 20.2a9.5 9.5 0 0 0 19 0C25.5 15 19.5 9 16 3.5Z"/></svg><span>donar<span>vida</span></span></a>
-                <button class="side-toggle d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#menuPanel"
-                    aria-controls="menuPanel" aria-expanded="false" aria-label="Abrir menú del panel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-            </div>
-
-            <div class="collapse d-lg-flex side-body" id="menuPanel">
-                <p class="side-rol">Panel del organizador</p>
-                <nav class="side-nav" aria-label="Panel del organizador">
-<a class="side-link" href="organizador.php" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span>Resumen y campañas</span></a>
-<a class="side-link" href="campana-form.php"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Nueva campaña</span></a>
-<a class="side-link" href="asistencia.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l2 2 3-4M4 17l2 2 3-4M13 7h7M13 17h7"/></svg><span>Registro de asistencia</span></a>
-                </nav>
-                <div class="side-pie">
-                    <a class="side-link" href="admin.php"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h13l-3-3M19 16H6l3 3"/></svg><span>Ir al panel del administrador</span></a>
-                    <a class="side-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5"/></svg><span>Volver al sitio</span></a>
-                </div>
-            </div>
-        </aside>
+        <?php menuPanel("organizador", "organizador.php"); ?>
 
         <main class="main" id="contenido">
             <header class="cabecera">
@@ -215,8 +176,8 @@ $totalCampanas = count($campanas);
                     Editar
                 </a>
 
-                <?php if ($estado == "activa"): ?>
-                    <a href="asistencia.html">
+                <?php if ($estado == "activa" || $estado == "finalizada"): ?>
+                    <a href="asistencia.php?id=<?= (int) $campana["id_campana"] ?>">
                         Asistencia
                     </a>
                 <?php endif; ?>
@@ -247,12 +208,4 @@ $totalCampanas = count($campanas);
             </section>
         </main>
     </div>
-
-
-    <div class="avisos" id="avisos" aria-live="polite"></div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="admin.js"></script>
-</body>
-
-</html>
+<?php finPanel(); ?>
