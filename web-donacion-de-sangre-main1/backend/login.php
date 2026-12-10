@@ -19,7 +19,7 @@ if (empty($correo) || empty($contrasena)) {
 }
 
 // Buscar usuario por correo
-$sql = "SELECT id_usuario, nombre, correo, contrasena, rol
+$sql = "SELECT id_usuario, nombre, correo, contrasena, rol, activo
         FROM usuarios
         WHERE correo = ?";
 
@@ -36,6 +36,10 @@ if ($resultado->num_rows === 1) {
 
     // Verificar contraseña
     if (password_verify($contrasena, $usuario["contrasena"])) {
+
+        if (!$usuario["activo"]) {
+            die("Tu cuenta está desactivada. Comunícate con un administrador.");
+        }
 
         // Guardar datos en la sesión
         session_regenerate_id(true);
