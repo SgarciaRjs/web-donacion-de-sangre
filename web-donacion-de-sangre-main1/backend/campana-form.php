@@ -1,12 +1,26 @@
 <?php
 require_once "proteger.php";
-protegerPagina(["organizador", "administrador"]);
+$respuestaJson = str_contains($_SERVER["HTTP_ACCEPT"] ?? "", "application/json");
+protegerPagina(["organizador", "administrador"], $respuestaJson);
+
+function errorCampana($mensaje, $codigo = 400) {
+    global $respuestaJson;
+
+    if ($respuestaJson) {
+        responderJson(false, $mensaje, $codigo);
+    }
+
+    http_response_code($codigo);
+    exit($mensaje);
+}
 
 $esAdmin = $_SESSION["rol"] === "administrador" ? 1 : 0;
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     http_response_code(405);
-    die("Método no permitido.");
+    if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    errorCampana("Método no permitido.", 405);
+}
 }
 
 $idOrganizador = (int) $_SESSION["id_usuario"];
@@ -20,26 +34,38 @@ $fin = $_POST["fin"] ?? "";
 $estado = $_POST["estado"] ?? "borrador";
 
 if ($nombre === "" || $lugar === "" || $fecha === "" || $inicio === "" || $fin === "") {
-    die("Completa todos los campos obligatorios.");
+    if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    errorCampana("Método no permitido.", 405);
+}
 }
 if (mb_strlen($nombre) < 5 || mb_strlen($nombre) > 80 || mb_strlen($lugar) > 120 || mb_strlen($descripcion) > 400) {
-    die("Revisa la longitud de los campos.");
+    if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    errorCampana("Método no permitido.", 405);
+}
 }
 $estadosPermitidos = ["borrador", "activa", "finalizada", "cancelada"];
 if (!in_array($estado, $estadosPermitidos, true)) {
-    die("El estado seleccionado no es válido.");
+    if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    errorCampana("Método no permitido.", 405);
+}
 }
 if ($fin <= $inicio) {
-    die("La hora de fin debe ser posterior a la hora de inicio.");
+    if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    errorCampana("Método no permitido.", 405);
+}
 }
 $fechaObj = DateTime::createFromFormat("Y-m-d", $fecha);
 if (!$fechaObj || $fechaObj->format("Y-m-d") !== $fecha) {
-    die("La fecha no es válida.");
+   if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    errorCampana("Método no permitido.", 405);
+}
 }
 
 if ($idCampana !== "") {
     if (!ctype_digit($idCampana)) {
-        die("Identificador de campaña no válido.");
+        if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    errorCampana("Método no permitido.", 405);
+}
     }
     $idCampana = (int) $idCampana;
 
@@ -49,7 +75,9 @@ if ($idCampana !== "") {
             WHERE id_campana = ? AND (id_organizador = ? OR ?)";
     $consulta = $conexion->prepare($sql);
     if (!$consulta) {
-        die("No se pudo preparar la actualización.");
+        if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    errorCampana("Método no permitido.", 405);
+}
     }
     $consulta->bind_param(
         "sssssssiii",
@@ -57,7 +85,9 @@ if ($idCampana !== "") {
         $idCampana, $idOrganizador, $esAdmin
     );
     if (!$consulta->execute()) {
-        die("Error al actualizar la campaña.");
+        if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    errorCampana("Método no permitido.", 405);
+}
     }
     if ($consulta->affected_rows === 0) {
         $verifica = $conexion->prepare(
@@ -66,9 +96,13 @@ if ($idCampana !== "") {
         $verifica->bind_param("iii", $idCampana, $idOrganizador, $esAdmin);
         $verifica->execute();
         if ($verifica->get_result()->num_rows === 0) {
-            die("Campaña no encontrada o sin permisos.");
+            if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    errorCampana("Método no permitido.", 405);
+}
         }
     }
+
+    $idCampana = $conexion->insert_id;
     $consulta->close();
 } else {
     $sql = "INSERT INTO campanas
@@ -76,18 +110,27 @@ if ($idCampana !== "") {
             VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
     $consulta = $conexion->prepare($sql);
     if (!$consulta) {
-        die("No se pudo preparar el registro de la campaña.");
+        if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    errorCampana("Método no permitido.", 405);
+}
     }
     $consulta->bind_param(
         "isssssss",
         $idOrganizador, $nombre, $descripcion, $lugar, $fecha, $inicio, $fin, $estado
     );
     if (!$consulta->execute()) {
-        die("Error al crear la campaña.");
+        if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    errorCampana("Método no permitido.", 405);
+}
     }
     $consulta->close();
 }
 
+if ($respuestaJson) {
+    responderJson(true, "Campaña guardada correctamente.", 200, [
+        "id_campana" => $idCampana
+    ]);
+}
 header("Location: ../organizador.php");
 exit();
 ?>

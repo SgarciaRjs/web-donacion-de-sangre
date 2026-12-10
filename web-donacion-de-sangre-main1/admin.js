@@ -94,14 +94,43 @@
     actualizar();
 
     formCampana.addEventListener('submit', function (e) {
-      formCampana.classList.add('was-validated');
-      if (!formCampana.checkValidity()) {
-        e.preventDefault();
-        var primero = $(':invalid', formCampana);
-        if (primero) { primero.focus(); }
-        aviso('Revisa los campos marcados antes de guardar.', true);
+  e.preventDefault();
+  formCampana.classList.add('was-validated');
+
+  if (!formCampana.checkValidity()) {
+    var primero = $(':invalid', formCampana);
+    if (primero) { primero.focus(); }
+    aviso('Revisa los campos marcados antes de guardar.', true);
+    return;
+  }
+
+  var botonGuardar = $('#btnGuardar', formCampana);
+  if (botonGuardar.disabled) { return; }
+
+  botonGuardar.disabled = true;
+
+  enviar(formCampana.action, new FormData(formCampana))
+    .then(function (resultado) {
+      var campoId = formCampana.querySelector('input[name="id_campana"]');
+
+      if (!campoId) {
+        campoId = document.createElement('input');
+        campoId.type = 'hidden';
+        campoId.name = 'id_campana';
+        formCampana.appendChild(campoId);
+        f.fecha.removeAttribute('min');
       }
+
+      campoId.value = resultado.id_campana;
+      aviso(resultado.mensaje, false);
+    })
+    .catch(function (error) {
+      aviso(error.message, true);
+    })
+    .finally(function () {
+      botonGuardar.disabled = false;
     });
+});
   }
 
   var selCampana = $('#selCampana');
