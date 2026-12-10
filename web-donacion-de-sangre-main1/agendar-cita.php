@@ -173,7 +173,7 @@ $mensajeError = $_GET["error"] ?? "";
                         <h2 class="fs-4 fw-bold mb-4">Información de la cita</h2>
 
                         <?php if ($mensajeOk): ?>
-                            <div class="alert alert-success" role="status"><?= e($mensajeOk) ?> <a href="mis-citas.html">Ver mis citas</a></div>
+                            <div class="alert alert-success" role="status"><?= e($mensajeOk) ?> <a href="mis-citas.php">Ver mis citas</a></div>
                         <?php elseif ($mensajeError): ?>
                             <div class="alert alert-danger" role="alert"><?= e($mensajeError) ?></div>
                         <?php endif; ?>

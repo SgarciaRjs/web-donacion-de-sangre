@@ -1,6 +1,25 @@
 <?php
 require_once "backend/proteger.php";
 protegerPagina("donante");
+
+$idUsuario = (int) $_SESSION["id_usuario"];
+
+$consulta = $conexion->prepare(
+    "SELECT c.nombre, c.lugar, c.fecha, a.hora_cita
+     FROM asistencias a
+     INNER JOIN donantes d ON d.id_donante = a.id_donante
+     INNER JOIN campanas c ON c.id_campana = a.id_campana
+     WHERE d.id_usuario = ?
+       AND a.estado = 'pend'
+       AND c.estado = 'activa'
+       AND TIMESTAMP(c.fecha, a.hora_cita) >= NOW()
+     ORDER BY c.fecha, a.hora_cita"
+);
+$consulta->bind_param("i", $idUsuario);
+$consulta->execute();
+$proximasCitas = $consulta->get_result()->fetch_all(MYSQLI_ASSOC);
+$consulta->close();
+
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -221,7 +240,7 @@ protegerPagina("donante");
 
 <body>
 
-    <!-- Navegación -->
+   
     <nav class="donor-navbar">
         <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
 
@@ -232,7 +251,7 @@ protegerPagina("donante");
 
             <div class="d-flex flex-wrap gap-3">
                 <a href="index.html" class="nav-link-custom">Página principal</a>
-                <a href="mis-citas.html" class="nav-link-custom">Mis citas</a>
+                <a href="mis-citas.php" class="nav-link-custom">Mis citas</a>
                 <a href="perfil-donante.html" class="nav-link-custom">Mi perfil</a>
                <a href="backend/logout.php" class="nav-link-custom">Salir</a>
             </div>
@@ -243,7 +262,7 @@ protegerPagina("donante");
     <main class="dashboard">
         <div class="container">
 
-            <!-- Bienvenida -->
+           
             <section class="mb-5">
                 <p class="eyebrow">ÁREA DEL DONANTE</p>
 
@@ -259,7 +278,7 @@ protegerPagina("donante");
                 </p>
             </section>
 
-            <!-- Resumen -->
+            
             <section class="mb-5">
                 <div class="row g-3">
 
@@ -269,7 +288,7 @@ protegerPagina("donante");
                                 <span class="stat-label">Próximas citas</span>
                                 <div class="card-icon">▣</div>
                             </div>
-                            <p class="stat-number">0</p>
+                            <p class="stat-number"><?= count($proximasCitas) ?></p>
                             <span class="stat-label">Citas pendientes de atención</span>
                         </div>
                     </div>
@@ -299,7 +318,7 @@ protegerPagina("donante");
                 </div>
             </section>
 
-            <!-- Acciones principales -->
+            
             <section class="mb-5">
                 <p class="eyebrow">GESTIONA TU ACTIVIDAD</p>
                 <h2 class="section-title mb-4">¿Qué deseas hacer?</h2>
@@ -321,7 +340,7 @@ protegerPagina("donante");
 
 
                     <div class="col-md-4">
-                        <a href="mis-citas.html" class="dashboard-card action-card">
+                        <a href="mis-citas.php" class="dashboard-card action-card">
                             <div class="card-icon">▣</div>
                             <h3>Consultar mis citas</h3>
                             <p>
@@ -347,7 +366,7 @@ protegerPagina("donante");
                 </div>
             </section>
 
-            <!-- Agendar cita -->
+            
             <section class="mb-5" id="agendar">
                 <p class="eyebrow">RESERVACIONES</p>
                 <h2 class="section-title mb-3">Agendar una cita</h2>
@@ -355,18 +374,12 @@ protegerPagina("donante");
                 <div class="dashboard-card">
                     <div class="empty-state">
                         <div class="empty-icon">▣</div>
-                        <h3>Consulta de horarios próximamente</h3>
-                        <p>
-                            Los lugares, campañas, fechas y horarios
-                            disponibles aparecerán aquí cuando se
-                            integre el sistema de citas.
-                        </p>
+                        <h3>Campañas disponibles</h3>
+                        <p>Consultá las fechas y los horarios de las campañas activas.</p>
+                        <a class="btn btn-danger" href="agendar-cita.php">Ver campañas y agendar</a>
                     </div>
                 </div>
             </section>
-
-           
-            <!-- Mis citas -->
             <section class="mb-5" id="mis-citas">
                 <p class="eyebrow">TUS RESERVACIONES</p>
                 <h2 class="section-title mb-3">Mis citas</h2>
@@ -379,7 +392,7 @@ protegerPagina("donante");
                         </p>
                     </div>
 
-                    <a href="mis-citas.html" class="btn-donar">
+                    <a href="mis-citas.php" class="btn-donar">
                         Ver mis citas →
                     </a>
                 </div>
@@ -408,8 +421,6 @@ protegerPagina("donante");
 
         </div>
     </main>
-
-    <!-- Pie de página -->
     <footer class="dashboard-footer">
         <div class="container d-flex justify-content-between flex-wrap gap-2">
             <span>© 2026 Donar Vida. Proyecto académico.</span>
