@@ -233,7 +233,7 @@ protegerPagina("donante");
             <div class="d-flex flex-wrap gap-3">
                 <a href="index.html" class="nav-link-custom">Página principal</a>
                 <a href="mis-citas.html" class="nav-link-custom">Mis citas</a>
-                <a href="perfil-donante.php" class="nav-link-custom">Mi perfil</a>
+                <a href="perfil-donante.html" class="nav-link-custom">Mi perfil</a>
                <a href="backend/logout.php" class="nav-link-custom">Salir</a>
             </div>
 
@@ -333,7 +333,7 @@ protegerPagina("donante");
                     </div>
 
                     <div class="col-md-4">
-                        <a href="perfil-donante.php" class="dashboard-card action-card">
+                        <a href="perfil-donante.html" class="dashboard-card action-card">
                             <div class="card-icon">♙</div>
                             <h3>Mi perfil</h3>
                             <p>
@@ -399,7 +399,7 @@ protegerPagina("donante");
                         </p>
                     </div>
 
-                    <a href="perfil-donante.php" class="profile-link">
+                    <a href="perfil-donante.html" class="profile-link">
                         Administrar mi perfil →
                     </a>
                 </div>
