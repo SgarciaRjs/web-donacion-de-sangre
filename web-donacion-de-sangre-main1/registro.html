@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crear cuenta | Donar Vida</title>
+
+    <!-- Tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Estilos del proyecto -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        .registro-section {
+            min-height: calc(100vh - 78px);
+            padding: 55px 20px;
+        }
+
+        .registro-card {
+            width: 100%;
+            max-width: 720px;
+            margin: auto;
+            padding: 40px;
+            background: var(--white);
+            border: 1px solid var(--line);
+            box-shadow: 0 15px 45px rgba(63, 42, 35, .07);
+        }
+
+        .registro-titulo {
+            font-family: "Manrope", sans-serif;
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        .registro-descripcion {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .registro-boton {
+            width: 100%;
+            padding: 13px;
+            background: var(--red);
+            border: 1px solid var(--red);
+            color: white;
+            font-weight: 700;
+        }
+
+        .registro-boton:hover {
+            background: var(--red-dark);
+            color: white;
+        }
+
+        .registro-enlace {
+            color: var(--red-dark);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .registro-enlace:hover {
+            text-decoration: underline;
+        }
+
+        .marca-registro {
+            color: var(--red);
+            font-family: "Manrope", sans-serif;
+            font-weight: 800;
+            font-size: 25px;
+            text-decoration: none;
+        }
+
+        @media (max-width: 576px) {
+            .registro-card {
+                padding: 28px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Encabezado -->
+    <header class="site-header">
+        <nav class="navbar container">
+            <a href="index.html" class="marca-registro">
+                ♥ Donar Vida
+            </a>
+
+            <a href="index.html" class="registro-enlace">
+                Volver al inicio
+            </a>
+        </nav>
+    </header>
+
+    <!-- Formulario de registro -->
+    <main class="registro-section">
+
+        <section class="registro-card">
+
+            <div class="text-center mb-4">
+
+                <p class="hero-overline">
+                    ÚNETE A DONAR VIDA
+                </p>
+
+                <h1 class="registro-titulo h2">
+                    Crear una cuenta
+                </h1>
+
+                <p class="registro-descripcion">
+                    Regístrate para acceder a los servicios de Donar Vida.
+                </p>
+
+            </div>
+
+            <form id="formRegistro" action="backend/registro.php" method="POST">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label for="nombre" class="form-label">
+                            Nombre completo
+                        </label>
+
+                        <input type="text" class="form-control" id="nombre" name="nombre"
+                            placeholder="Ingresa tu nombre" autocomplete="name" required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label for="identificacion" class="form-label">
+                            Número de identificación
+                        </label>
+
+                        <input type="text" class="form-control" id="identificacion" name="identificacion"
+                            placeholder="Ingresa tu identificación" required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label for="fechaNacimiento" class="form-label">
+                            Fecha de nacimiento
+                        </label>
+
+                        <input type="date" class="form-control" id="fechaNacimiento" name="fechaNacimiento" required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label for="telefono" class="form-label">
+                            Número de teléfono
+                        </label>
+
+                        <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="Ej. 8888-8888"
+                            autocomplete="tel" required>
+
+                    </div>
+
+                    <div class="col-12 mb-3">
+
+                        <label for="correoRegistro" class="form-label">
+                            Correo electrónico
+                        </label>
+
+                        <input type="email" class="form-control" id="correoRegistro" name="correo"
+                            placeholder="ejemplo@correo.com" autocomplete="email" required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label for="claveRegistro" class="form-label">
+                            Contraseña
+                        </label>
+
+                        <input type="password" class="form-control" id="claveRegistro" name="contrasena"
+                            placeholder="Crea una contraseña" autocomplete="new-password" minlength="8" required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label for="confirmarClave" class="form-label">
+                            Confirmar contraseña
+                        </label>
+
+                        <input type="password" class="form-control" id="confirmarClave" name="confirmarContrasena"
+                            placeholder="Repite tu contraseña" autocomplete="new-password" minlength="8" required>
+
+                    </div>
+
+                </div>
+
+                <div class="form-check mb-4">
+
+                    <input class="form-check-input" type="checkbox" id="aceptarCondiciones" required>
+
+                    <label class="form-check-label" for="aceptarCondiciones">
+                        Acepto las condiciones de uso y la política de privacidad.
+                    </label>
+
+                </div>
+
+                <button type="submit" class="btn registro-boton">
+                    Crear cuenta
+                </button>
+
+            </form>
+
+            <div class="text-center mt-4">
+
+                <p class="registro-descripcion mb-1">
+                    ¿Ya tienes una cuenta?
+                </p>
+
+                <a href="acceso.html" class="registro-enlace">
+                    Iniciar sesión
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const formulario = document.getElementById("formRegistro");
+
+        formulario.addEventListener("submit", function (event) {
+
+            const contrasena = document.getElementById("claveRegistro").value;
+            const confirmar = document.getElementById("confirmarClave").value;
+
+            if (contrasena !== confirmar) {
+                event.preventDefault();
+                alert("Las contraseñas no coinciden.");
+                return;
+            }
+
+        });
+    </script>
+
+</body>
+
+</html>

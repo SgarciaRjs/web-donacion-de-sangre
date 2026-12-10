@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campañas de interés | Donar Vida</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        body {
+            background: #f4eee8;
+            color: #28231f;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .topbar {
+            background: #faf7f4;
+            border-bottom: 1px solid #ded6cf;
+            padding: 18px 0;
+        }
+
+        .brand {
+            color: #29231f;
+            font-size: 23px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: #ad3048;
+        }
+
+        .back-link {
+            color: #ad3048;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .page-content {
+            padding: 55px 0 75px;
+        }
+
+        .eyebrow {
+            color: #963044;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .page-title {
+            font-size: clamp(34px, 5vw, 48px);
+            font-weight: 700;
+            letter-spacing: -2px;
+        }
+
+        .page-title span {
+            color: #ad3048;
+        }
+
+        .description {
+            color: #77716b;
+            line-height: 1.8;
+            max-width: 680px;
+        }
+
+        .section-title {
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .campaign-card {
+            background: #fffdfb;
+            border: 1px solid #ded6cf;
+            border-radius: 4px;
+            padding: 25px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .campaign-number {
+            color: #963044;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .campaign-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 18px 0;
+        }
+
+        .campaign-detail {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            border-bottom: 1px solid #eee8e2;
+            padding: 10px 0;
+            font-size: 12px;
+        }
+
+        .campaign-detail strong {
+            color: #77716b;
+        }
+
+        .campaign-detail span {
+            text-align: right;
+        }
+
+        .modality {
+            display: inline-block;
+            background: #f5e7e8;
+            color: #963044;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 7px 10px;
+            margin-top: 15px;
+            align-self: flex-start;
+        }
+
+        .btn-interest {
+            display: block;
+            width: 100%;
+            margin-top: auto;
+            padding: 12px;
+            background: #ad3048;
+            color: white;
+            border: 1px solid #ad3048;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .btn-interest:hover {
+            background: #872338;
+        }
+
+        .btn-interest:disabled {
+            background: #77716b;
+            border-color: #77716b;
+            cursor: not-allowed;
+        }
+
+        .notice {
+            background: #f5e7e8;
+            border-left: 3px solid #ad3048;
+            padding: 16px;
+            color: #66545a;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .empty-state {
+            background: #fffdfb;
+            border: 1px solid #ded6cf;
+            padding: 30px;
+            text-align: center;
+            color: #77716b;
+        }
+
+        .footer {
+            border-top: 1px solid #ded6cf;
+            padding: 22px 0;
+            color: #77716b;
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .page-content {
+                padding-top: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navegación -->
+    <header class="topbar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="brand">
+                ♥ donar<span>vida</span>
+            </a>
+
+            <a href="donante.php" class="back-link">
+                ← Volver al panel
+            </a>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+
+            <!-- Encabezado -->
+            <section class="mb-5">
+                <p class="eyebrow">ÁREA DEL DONANTE / CAMPAÑAS</p>
+
+                <h1 class="page-title">
+                    Campañas de <span>interés.</span>
+                </h1>
+
+                <p class="description">
+                    Consulta las campañas que funcionan por orden de llegada
+                    y registra tu interés en participar. De esta manera,
+                    los organizadores podrán estimar la asistencia a sus jornadas.
+                </p>
+            </section>
+
+            <!-- Información -->
+            <div class="notice mb-5">
+                <strong>Importante:</strong>
+                Registrar tu interés no representa una reserva de horario
+                ni garantiza la atención en una hora específica.
+                Estas campañas funcionan por orden de llegada.
+            </div>
+
+            <!-- Campañas disponibles -->
+            <section class="mb-5">
+
+                <p class="eyebrow">PARTICIPA EN UNA JORNADA</p>
+                <h2 class="section-title mb-4">Campañas disponibles</h2>
+
+                <div class="row g-3">
+
+                    <!-- Campaña 1 -->
+                    <div class="col-md-6 col-lg-4">
+                        <article class="campaign-card">
+
+                            <span class="campaign-number">CAMPAÑA 01</span>
+
+                            <h3>Jornada de donación de sangre</h3>
+
+                            <div class="campaign-detail">
+                                <strong>Fecha</strong>
+                                <span>Por confirmar</span>
+                            </div>
+
+                            <div class="campaign-detail">
+                                <strong>Ubicación</strong>
+                                <span>Por confirmar</span>
+                            </div>
+
+                            <div class="campaign-detail">
+                                <strong>Modalidad</strong>
+                                <span>Orden de llegada</span>
+                            </div>
+
+                            <span class="modality">SIN CITA PREVIA</span>
+
+                            <button class="btn-interest mt-4" type="button" data-campaign="1">
+                                Me interesa participar
+                            </button>
+
+                        </article>
+                    </div>
+
+                    <!-- Campaña 2 -->
+                    <div class="col-md-6 col-lg-4">
+                        <article class="campaign-card">
+
+                            <span class="campaign-number">CAMPAÑA 02</span>
+
+                            <h3>Donar sangre es dar vida</h3>
+
+                            <div class="campaign-detail">
+                                <strong>Fecha</strong>
+                                <span>Por confirmar</span>
+                            </div>
+
+                            <div class="campaign-detail">
+                                <strong>Ubicación</strong>
+                                <span>Por confirmar</span>
+                            </div>
+
+                            <div class="campaign-detail">
+                                <strong>Modalidad</strong>
+                                <span>Orden de llegada</span>
+                            </div>
+
+                            <span class="modality">SIN CITA PREVIA</span>
+
+                            <button class="btn-interest mt-4" type="button" data-campaign="2">
+                                Me interesa participar
+                            </button>
+
+                        </article>
+                    </div>
+
+                    <!-- Campaña 3 -->
+                    <div class="col-md-6 col-lg-4">
+                        <article class="campaign-card">
+
+                            <span class="campaign-number">CAMPAÑA 03</span>
+
+                            <h3>Unidos por la donación</h3>
+
+                            <div class="campaign-detail">
+                                <strong>Fecha</strong>
+                                <span>Por confirmar</span>
+                            </div>
+
+                            <div class="campaign-detail">
+                                <strong>Ubicación</strong>
+                                <span>Por confirmar</span>
+                            </div>
+
+                            <div class="campaign-detail">
+                                <strong>Modalidad</strong>
+                                <span>Orden de llegada</span>
+                            </div>
+
+                            <span class="modality">SIN CITA PREVIA</span>
+
+                            <button class="btn-interest mt-4" type="button" data-campaign="3">
+                                Me interesa participar
+                            </button>
+
+                        </article>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Mis intereses -->
+            <section>
+
+                <p class="eyebrow">TU PARTICIPACIÓN</p>
+                <h2 class="section-title mb-3">Mis campañas de interés</h2>
+
+                <div class="empty-state" id="interestList">
+                    <h3 class="fs-5 fw-bold text-dark">
+                        Todavía no has registrado interés
+                    </h3>
+
+                    <p class="mb-0">
+                        Las campañas en las que manifiestes interés
+                        aparecerán aquí.
+                    </p>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container d-flex justify-content-between flex-wrap gap-2">
+            <span>© 2026 Donar Vida. Proyecto académico.</span>
+
+            <a href="donante.php" class="back-link">
+                Volver al panel
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        const interestButtons = document.querySelectorAll(".btn-interest");
+        const interestList = document.getElementById("interestList");
+
+        const campaignNames = {
+            1: "Jornada de donación de sangre",
+            2: "Donar sangre es dar vida",
+            3: "Unidos por la donación"
+        };
+
+        interestButtons.forEach(button => {
+            button.addEventListener("click", function () {
+
+                const campaignId = this.dataset.campaign;
+                const campaignName = campaignNames[campaignId];
+
+                const alreadyRegistered = document.querySelector(
+                    `[data-registered="${campaignId}"]`
+                );
+
+                if (alreadyRegistered) {
+                    return;
+                }
+
+                const item = document.createElement("div");
+                item.className = "alert alert-light border text-start mt-3 mb-0";
+                item.dataset.registered = campaignId;
+
+                const title = document.createElement("strong");
+                title.textContent = campaignName;
+
+                const description = document.createElement("p");
+                description.className = "small text-muted mb-0 mt-2";
+                description.textContent =
+                    "Interés seleccionado. Pendiente de integración con Backend.";
+
+                item.appendChild(title);
+                item.appendChild(description);
+
+                interestList.innerHTML = "";
+                interestList.className = "content-card";
+
+                interestList.appendChild(item);
+
+                this.textContent = "Interés seleccionado";
+                this.disabled = true;
+            });
+        });
+    </script>
+
+</body>
+
+</html>

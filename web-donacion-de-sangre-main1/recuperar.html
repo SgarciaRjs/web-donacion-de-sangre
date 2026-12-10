@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar contraseña | Donar Vida</title>
+
+    <!-- Bootstrap 5.3.8 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Estilos generales -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .recuperar-contenedor {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 20px;
+        }
+
+        .recuperar-tarjeta {
+            width: 100%;
+            max-width: 650px;
+            padding: 45px 40px;
+            border: 1px solid var(--line);
+            background-color: var(--white);
+        }
+
+        .recuperar-etiqueta {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--red);
+            text-align: center;
+        }
+
+        .recuperar-titulo {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 800;
+            text-align: center;
+            margin-top: 15px;
+            margin-bottom: 12px;
+        }
+
+        .recuperar-descripcion {
+            color: var(--muted);
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .recuperar-formulario label {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .recuperar-formulario .form-control {
+            padding: 12px;
+            border-radius: 4px;
+        }
+
+        .recuperar-boton {
+            width: 100%;
+            padding: 13px;
+            margin-top: 20px;
+            background-color: var(--red);
+            border: none;
+            color: white;
+            font-weight: 700;
+            border-radius: 4px;
+        }
+
+        .recuperar-boton:hover {
+            background-color: var(--red-dark);
+        }
+
+        .recuperar-volver {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            color: var(--red-dark);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .recuperar-volver:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 576px) {
+            .recuperar-tarjeta {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="recuperar-contenedor">
+
+        <section class="recuperar-tarjeta">
+
+            <p class="recuperar-etiqueta">DONAR VIDA</p>
+
+            <h1 class="recuperar-titulo">Recuperar contraseña</h1>
+
+            <p class="recuperar-descripcion">
+                Ingresa tu correo electrónico y te ayudaremos
+                a recuperar el acceso a tu cuenta.
+            </p>
+
+            <form id="formularioRecuperar" class="recuperar-formulario">
+
+                <div class="mb-3">
+                    <label for="correo" class="form-label">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        class="form-control"
+                        id="correo"
+                        name="correo"
+                        placeholder="ejemplo@correo.com"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="recuperar-boton">
+                    Recuperar contraseña
+                </button>
+
+            </form>
+
+            <a href="acceso.html" class="recuperar-volver">
+                Volver a iniciar sesión
+            </a>
+
+        </section>
+
+    </main>
+
+    <script>
+        document.getElementById("formularioRecuperar").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            alert(
+                "La interfaz de recuperación está preparada. " +
+                "El envío del correo de recuperación se realizará " +
+                "durante la integración con PHP y MySQL."
+            );
+        });
+    </script>
+
+</body>
+</html>
