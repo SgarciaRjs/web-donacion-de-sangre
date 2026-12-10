@@ -485,6 +485,9 @@ textarea.form-control { min-height: 120px; }
   padding: 13px 16px; border-radius: 3px; background: var(--ink); color: #fff; font-size: 14px;
   box-shadow: 0 10px 30px rgba(41,35,33,.25); animation: aviso-entra 260ms var(--ease-out) both;
 }
+.aviso.error { background: var(--red-dark); }
+.side-usuario { margin: -8px 12px 14px; color: #fff; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.vacio-panel { padding: 22px 0; color: var(--muted); }
 .aviso.sale { opacity: 0; transform: translateY(6px); transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); }
 @keyframes aviso-entra { from { opacity: 0; transform: translateY(10px); } }
 

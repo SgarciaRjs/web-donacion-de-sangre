@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -188,7 +188,7 @@
                 ♥ donar<span>vida</span>
             </a>
 
-            <a href="donante.html" class="back-link">
+            <a href="donante.php" class="back-link">
                 ← Volver al panel
             </a>
         </div>
@@ -253,10 +253,7 @@
 
                             <span class="modality">SIN CITA PREVIA</span>
 
-                            <button
-                                class="btn-interest mt-4"
-                                type="button"
-                                data-campaign="1">
+                            <button class="btn-interest mt-4" type="button" data-campaign="1">
                                 Me interesa participar
                             </button>
 
@@ -288,10 +285,7 @@
 
                             <span class="modality">SIN CITA PREVIA</span>
 
-                            <button
-                                class="btn-interest mt-4"
-                                type="button"
-                                data-campaign="2">
+                            <button class="btn-interest mt-4" type="button" data-campaign="2">
                                 Me interesa participar
                             </button>
 
@@ -323,10 +317,7 @@
 
                             <span class="modality">SIN CITA PREVIA</span>
 
-                            <button
-                                class="btn-interest mt-4"
-                                type="button"
-                                data-campaign="3">
+                            <button class="btn-interest mt-4" type="button" data-campaign="3">
                                 Me interesa participar
                             </button>
 
@@ -363,7 +354,7 @@
         <div class="container d-flex justify-content-between flex-wrap gap-2">
             <span>© 2026 Donar Vida. Proyecto académico.</span>
 
-            <a href="donante.html" class="back-link">
+            <a href="donante.php" class="back-link">
                 Volver al panel
             </a>
         </div>
@@ -380,7 +371,7 @@
         };
 
         interestButtons.forEach(button => {
-            button.addEventListener("click", function() {
+            button.addEventListener("click", function () {
 
                 const campaignId = this.dataset.campaign;
                 const campaignName = campaignNames[campaignId];
@@ -420,4 +411,5 @@
     </script>
 
 </body>
+
 </html>

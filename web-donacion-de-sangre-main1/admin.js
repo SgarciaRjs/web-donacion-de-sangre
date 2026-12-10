@@ -1,40 +1,52 @@
-/* PANELES ADMINISTRATIVOS (Integrante 4) — comportamiento solo del lado del cliente.
-   No hay base de datos: todo lo que "se guarda" es una simulación con un aviso. */
 (function () {
   'use strict';
 
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
-  /* ---------- Avisos ---------- */
-  function aviso(texto) {
+  function aviso(texto, esError) {
     var cont = $('#avisos');
     if (!cont) { return; }
     var el = document.createElement('div');
-    el.className = 'aviso';
+    el.className = 'aviso' + (esError ? ' error' : '');
+    el.setAttribute('role', esError ? 'alert' : 'status');
     el.textContent = texto;
     cont.appendChild(el);
     setTimeout(function () {
       el.classList.add('sale');
       setTimeout(function () { el.remove(); }, 250);
-    }, 3200);
+    }, esError ? 5000 : 3200);
   }
 
-  $$('[data-simula]').forEach(function (b) {
-    b.addEventListener('click', function (e) {
-      e.preventDefault();
-      aviso(b.getAttribute('data-simula'));
-    });
-  });
+  function enviar(url, datos) {
+    return fetch(url, {
+      method: 'POST',
+      body: datos,
+      credentials: 'same-origin',
+      headers: { 'Accept': 'application/json' }
+    })
+      .then(function (r) {
+        return r.json().catch(function () {
+          throw new Error('El servidor respondió con un error (' + r.status + ').');
+        });
+      })
+      .then(function (json) {
+        if (!json.ok) { throw new Error(json.mensaje || 'No se pudo guardar.'); }
+        return json;
+      })
+      .catch(function (err) {
+        throw new Error(err && err.message ? err.message : 'No hay conexión con el servidor.');
+      });
+  }
 
-  /* ---------- Busqueda y filtros de tablas ---------- */
   $$('table[data-tabla]').forEach(function (tabla) {
     var controles = $$('[data-filtra="#' + tabla.id + '"]');
     var vacio = $('.fila-vacia', tabla);
 
     function aplicar() {
       var visibles = 0;
-      $$('tbody tr[data-fila]', tabla).forEach(function (tr) {
+      var filas = $$('tbody tr[data-fila]', tabla);
+      filas.forEach(function (tr) {
         var ok = controles.every(function (c) {
           var v = c.value.trim().toLowerCase();
           if (!v) { return true; }
@@ -45,85 +57,96 @@
         tr.hidden = !ok;
         if (ok) { visibles++; }
       });
-      if (vacio) { vacio.hidden = visibles > 0; }
+      if (vacio && filas.length) { vacio.hidden = visibles > 0; }
     }
 
     controles.forEach(function (c) { c.addEventListener('input', aplicar); });
   });
 
-  /* ---------- Formularios con validacion ---------- */
-  $$('form.needs-validation').forEach(function (f) {
-    f.addEventListener('submit', function (e) {
-      e.preventDefault();
-      f.classList.add('was-validated');
-      if (!f.checkValidity()) {
-        var primero = $(':invalid', f);
-        if (primero) { primero.focus(); }
-        return;
-      }
-      aviso(f.getAttribute('data-ok') || 'Guardado (simulado).');
-    });
-  });
-
-  /* ---------- Formulario de campana: precarga, vista previa y horas ---------- */
   var formCampana = $('#formCampana');
   if (formCampana) {
-    var CAMPANAS = {
-      1: { nombre: 'Jornada Heredia Centro', descripcion: 'Jornada abierta a la comunidad en el centro de Heredia.', lugar: 'Salón comunal, Heredia centro', fecha: '2026-11-14', inicio: '08:00', fin: '14:00', estado: 'activa' },
-      2: { nombre: 'Campaña Universitaria de Otoño', descripcion: 'Campaña dirigida a estudiantes y personal universitario.', lugar: 'Auditorio principal del campus', fecha: '2026-11-28', inicio: '09:00', fin: '15:00', estado: 'activa' },
-      3: { nombre: 'Donación en Parque Central', descripcion: '', lugar: 'Parque Central de Heredia', fecha: '2026-12-12', inicio: '09:00', fin: '13:00', estado: 'borrador' }
-    };
-
     var f = formCampana.elements;
-    var id = new URLSearchParams(window.location.search).get('id');
-    var datos = id && CAMPANAS[id];
-
-    if (datos) {
-      f.nombre.value = datos.nombre;
-      f.descripcion.value = datos.descripcion;
-      f.lugar.value = datos.lugar;
-      f.fecha.value = datos.fecha;
-      f.inicio.value = datos.inicio;
-      f.fin.value = datos.fin;
-      f.estado.value = datos.estado;
-      $('#tituloForm').textContent = 'Editar campaña';
-      $('#descForm').textContent = 'Modifica los datos de la campaña y guarda los cambios.';
-      $('#btnGuardar').firstChild.nodeValue = 'Guardar cambios ';
-      formCampana.setAttribute('data-ok', 'Cambios guardados (simulado).');
-    } else {
+    var esEdicion = !!formCampana.querySelector('input[name="id_campana"]');
+    if (!esEdicion) {
       var hoy = new Date();
       var iso = hoy.getFullYear() + '-' + ('0' + (hoy.getMonth() + 1)).slice(-2) + '-' + ('0' + hoy.getDate()).slice(-2);
       f.fecha.min = iso;
-      formCampana.setAttribute('data-ok', 'Campaña creada (simulado).');
     }
 
-    function fechaLarga(v) {
+    var fechaLarga = function (v) {
       if (!v) { return 'Sin definir'; }
       return new Date(v + 'T00:00:00').toLocaleDateString('es-CR', { day: 'numeric', month: 'long', year: 'numeric' });
-    }
+    };
     var ETIQUETAS = { borrador: 'Borrador', activa: 'Activa', finalizada: 'Finalizada', cancelada: 'Cancelada' };
 
-    function actualizar() {
+    var actualizar = function () {
       $('#vNombre').textContent = f.nombre.value.trim() || 'Nombre de la campaña';
       $('#vFecha').textContent = fechaLarga(f.fecha.value);
       $('#vLugar').textContent = f.lugar.value.trim() || 'Sin definir';
-      $('#vHorario').textContent = (f.inicio.value && f.fin.value) ? f.inicio.value + ' a ' + f.fin.value : 'Sin definir';
+      $('#vHorario').textContent = (f.inicio.value && f.fin.value) ? f.inicio.value.slice(0, 5) + ' a ' + f.fin.value.slice(0, 5) : 'Sin definir';
       var chip = $('#vEstado');
       chip.textContent = ETIQUETAS[f.estado.value];
       chip.className = 'chip chip-' + f.estado.value;
       $('#contador').textContent = f.descripcion.value.length + ' / 400';
       f.fin.setCustomValidity(f.inicio.value && f.fin.value && f.fin.value <= f.inicio.value ? 'La hora de fin debe ser posterior a la de inicio.' : '');
-    }
+    };
     formCampana.addEventListener('input', actualizar);
     actualizar();
+
+    formCampana.addEventListener('submit', function (e) {
+  e.preventDefault();
+  formCampana.classList.add('was-validated');
+
+  if (!formCampana.checkValidity()) {
+    var primero = $(':invalid', formCampana);
+    if (primero) { primero.focus(); }
+    aviso('Revisa los campos marcados antes de guardar.', true);
+    return;
   }
 
-  /* ---------- Registro de asistencia ---------- */
-  var tAsis = $('#tablaAsistencia');
-  if (tAsis) {
-    var filas = $$('tbody tr[data-fila]', tAsis);
+  var botonGuardar = $('#btnGuardar', formCampana);
+  if (botonGuardar.disabled) { return; }
 
-    function contar() {
+  botonGuardar.disabled = true;
+
+  enviar(formCampana.action, new FormData(formCampana))
+    .then(function (resultado) {
+      var campoId = formCampana.querySelector('input[name="id_campana"]');
+
+      if (!campoId) {
+        campoId = document.createElement('input');
+        campoId.type = 'hidden';
+        campoId.name = 'id_campana';
+        formCampana.appendChild(campoId);
+        f.fecha.removeAttribute('min');
+      }
+
+      campoId.value = resultado.id_campana;
+      aviso(resultado.mensaje, false);
+    })
+    .catch(function (error) {
+      aviso(error.message, true);
+    })
+    .finally(function () {
+      botonGuardar.disabled = false;
+    });
+});
+  }
+
+  var selCampana = $('#selCampana');
+  if (selCampana) {
+    selCampana.addEventListener('change', function () {
+      window.location.href = 'asistencia.php?id=' + encodeURIComponent(selCampana.value);
+    });
+  }
+
+  var formAsis = $('#formAsistencia');
+  if (formAsis) {
+    var tAsis = $('#tablaAsistencia');
+    var filas = $$('tbody tr[data-fila]', tAsis);
+    var hayCambios = false;
+
+    var contar = function () {
       var a = 0, n = 0, p = 0;
       filas.forEach(function (tr) {
         var marcado = $('input:checked', tr);
@@ -136,43 +159,67 @@
       var hechos = a + n;
       $('#barraProgreso').style.width = (filas.length ? Math.round(hechos / filas.length * 100) : 0) + '%';
       $('#textoProgreso').textContent = hechos + ' de ' + filas.length + ' donantes con asistencia registrada';
-    }
+    };
 
-    tAsis.addEventListener('change', contar);
+    tAsis.addEventListener('change', function () { hayCambios = true; contar(); });
 
-    function marcarTodos(valor) {
+    var marcarTodos = function (valor) {
       filas.forEach(function (tr) {
         if (tr.hidden) { return; }
         var r = $('input[value="' + valor + '"]', tr);
         if (r) { r.checked = true; }
       });
+      hayCambios = true;
       contar();
-    }
+    };
     $('#marcarTodos').addEventListener('click', function () { marcarTodos('asistio'); });
     $('#limpiarTodos').addEventListener('click', function () { marcarTodos('pend'); });
 
-    $('#selCampana').addEventListener('change', function (e) {
-      $('#nombreCampana').textContent = e.target.options[e.target.selectedIndex].text;
-      marcarTodos('pend');
+    formAsis.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var boton = $('#guardarAsistencia');
+      boton.disabled = true;
+      enviar(formAsis.action, new FormData(formAsis))
+        .then(function (r) { hayCambios = false; aviso(r.mensaje); })
+        .catch(function (err) { aviso(err.message, true); })
+        .then(function () { boton.disabled = false; });
     });
 
-    $('#guardarAsistencia').addEventListener('click', function () {
-      aviso('Asistencia guardada (simulado): ' + $('#cAsistio').textContent + ' asistieron, ' + $('#cNo').textContent + ' no asistieron.');
+    window.addEventListener('beforeunload', function (e) {
+      if (hayCambios) { e.preventDefault(); e.returnValue = ''; }
     });
+
     contar();
   }
 
-  /* ---------- Usuarios y roles ---------- */
   var modalEl = $('#modalRol');
   if (modalEl) {
     var pendiente = null;
     var modal = bootstrap.Modal.getOrCreateInstance(modalEl);
 
-    function confirmarRol(sel) {
-      sel.setAttribute('data-previo', sel.value);
-      sel.closest('tr').setAttribute('data-rol', sel.value);
-      aviso('Rol de ' + sel.getAttribute('data-nombre') + ' cambiado a ' + sel.options[sel.selectedIndex].text.toLowerCase() + ' (simulado).');
-    }
+    var accionUsuario = function (tr, accion, valor) {
+      var datos = new FormData();
+      datos.append('id_usuario', tr.getAttribute('data-id'));
+      datos.append('accion', accion);
+      datos.append('valor', valor);
+      return enviar('backend/usuarios-accion.php', datos);
+    };
+
+    var guardarRol = function (sel) {
+      var tr = sel.closest('tr');
+      sel.disabled = true;
+      accionUsuario(tr, 'rol', sel.value)
+        .then(function (r) {
+          sel.setAttribute('data-previo', sel.value);
+          tr.setAttribute('data-rol', sel.value);
+          aviso(r.mensaje);
+        })
+        .catch(function (err) {
+          sel.value = sel.getAttribute('data-previo');
+          aviso(err.message, true);
+        })
+        .then(function () { sel.disabled = false; });
+    };
 
     $$('.rol-select').forEach(function (sel) {
       sel.setAttribute('data-previo', sel.value);
@@ -182,14 +229,16 @@
           $('#modalRolNombre').textContent = sel.getAttribute('data-nombre');
           modal.show();
         } else {
-          confirmarRol(sel);
+          guardarRol(sel);
         }
       });
     });
 
     $('#confirmarRol').addEventListener('click', function () {
-      if (pendiente) { confirmarRol(pendiente); pendiente = null; }
+      var sel = pendiente;
+      pendiente = null;
       modal.hide();
+      if (sel) { guardarRol(sel); }
     });
 
     modalEl.addEventListener('hidden.bs.modal', function () {
@@ -199,15 +248,24 @@
     $$('.estado-switch').forEach(function (sw) {
       sw.addEventListener('change', function () {
         var tr = sw.closest('tr');
-        tr.setAttribute('data-estado', sw.checked ? 'activo' : 'inactivo');
-        tr.classList.toggle('inactivo', !sw.checked);
-        $('.estado-texto', tr).textContent = sw.checked ? 'Activo' : 'Inactivo';
-        aviso('Usuario ' + (sw.checked ? 'activado' : 'desactivado') + ' (simulado).');
+        var activo = sw.checked;
+        sw.disabled = true;
+        accionUsuario(tr, 'estado', activo ? '1' : '0')
+          .then(function (r) {
+            tr.setAttribute('data-estado', activo ? 'activo' : 'inactivo');
+            tr.classList.toggle('inactivo', !activo);
+            $('.estado-texto', tr).textContent = activo ? 'Activo' : 'Inactivo';
+            aviso(r.mensaje);
+          })
+          .catch(function (err) {
+            sw.checked = !activo;
+            aviso(err.message, true);
+          })
+          .then(function () { sw.disabled = false; });
       });
     });
   }
 
-  /* ---------- Reportes: exportar CSV e imprimir ---------- */
   var botonCsv = $('#exportarCsv');
   if (botonCsv) {
     botonCsv.addEventListener('click', function () {
@@ -218,16 +276,19 @@
         if (tr.hidden) { return; }
         lineas.push($$('td', tr).map(function (td) { return celda(td.textContent); }).join(','));
       });
+      if (lineas.length === 1) {
+        aviso('No hay filas para exportar.', true);
+        return;
+      }
       var blob = new Blob(['﻿' + lineas.join('\n')], { type: 'text/csv;charset=utf-8' });
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'reporte-campanas.csv';
+      a.download = 'reporte-campanas-' + new Date().toISOString().slice(0, 10) + '.csv';
       document.body.appendChild(a);
       a.click();
       a.remove();
       URL.revokeObjectURL(a.href);
       aviso('Reporte exportado como CSV.');
     });
-    $('#imprimir').addEventListener('click', function () { window.print(); });
   }
 })();
