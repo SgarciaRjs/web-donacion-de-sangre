@@ -1,3 +1,5 @@
+SET NAMES utf8mb4;
+
 CREATE DATABASE IF NOT EXISTS donar_vida
 CHARACTER SET utf8mb4
 COLLATE utf8mb4_general_ci;
@@ -17,6 +19,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
     contrasena VARCHAR(255) NOT NULL,
     rol ENUM('administrador', 'organizador', 'donante')
         DEFAULT 'donante',
+    activo BOOLEAN NOT NULL DEFAULT TRUE,
     fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
@@ -78,6 +81,18 @@ CREATE TABLE IF NOT EXISTS asistencias (
 
     UNIQUE (id_donante, id_campana)
 ) ENGINE=InnoDB;
+
+INSERT IGNORE INTO usuarios
+    (nombre, identificacion, fecha_nacimiento, telefono, correo, contrasena, rol)
+VALUES
+    ('Administrador General', 'ADMIN-001', '1990-01-01', '2222-0000',
+     'admin@donarvida.cr',
+     '$2y$10$3Jbc3Uy7jBfXnONz5dxeVe4sdtFa3CJ.hcJA16r4dEF282Fs5mvJa',
+     'administrador'),
+    ('Organizador de Campañas', 'ORG-001', '1990-01-01', '2222-0001',
+     'organizador@donarvida.cr',
+     '$2y$10$q8fqdnUOTYU31znMoUv/RujnwusYP0So0aZQYR1A9E9CstlW/t/0S',
+     'organizador');
 
 -- VERIFICACION DE LAS TABLAS
 
