@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -185,7 +185,7 @@
                 ♥ donar<span>vida</span>
             </a>
 
-            <a href="donante.html" class="back-link">
+            <a href="donante.php" class="back-link">
                 ← Volver al panel
             </a>
         </div>
@@ -239,14 +239,8 @@
                                 Nombre completo
                             </label>
 
-                            <input
-                                type="text"
-                                class="form-control"
-                                id="fullName"
-                                value="Nombre del donante"
-                                required
-                                disabled
-                            >
+                            <input type="text" class="form-control" id="fullName" value="Nombre del donante" required
+                                disabled>
                         </div>
 
                         <div class="col-md-6">
@@ -254,13 +248,7 @@
                                 Identificación
                             </label>
 
-                            <input
-                                type="text"
-                                class="form-control"
-                                id="identification"
-                                value="000000000"
-                                disabled
-                            >
+                            <input type="text" class="form-control" id="identification" value="000000000" disabled>
                         </div>
 
                         <div class="col-md-6">
@@ -268,12 +256,7 @@
                                 Fecha de nacimiento
                             </label>
 
-                            <input
-                                type="date"
-                                class="form-control"
-                                id="birthDate"
-                                disabled
-                            >
+                            <input type="date" class="form-control" id="birthDate" disabled>
                         </div>
 
                         <div class="col-md-6">
@@ -281,14 +264,8 @@
                                 Número de teléfono
                             </label>
 
-                            <input
-                                type="tel"
-                                class="form-control"
-                                id="phone"
-                                placeholder="Ej. 8888-8888"
-                                required
-                                disabled
-                            >
+                            <input type="tel" class="form-control" id="phone" placeholder="Ej. 8888-8888" required
+                                disabled>
                         </div>
 
                         <div class="col-12">
@@ -296,38 +273,23 @@
                                 Correo electrónico
                             </label>
 
-                            <input
-                                type="email"
-                                class="form-control"
-                                id="email"
-                                placeholder="correo@ejemplo.com"
-                                required
-                                disabled
-                            >
+                            <input type="email" class="form-control" id="email" placeholder="correo@ejemplo.com"
+                                required disabled>
                         </div>
 
                     </div>
 
                     <div class="d-flex gap-2 flex-wrap form-actions mt-4">
 
-                        <button
-                            type="button"
-                            class="btn-primary-custom"
-                            id="editButton">
+                        <button type="button" class="btn-primary-custom" id="editButton">
                             Editar información
                         </button>
 
-                        <button
-                            type="submit"
-                            class="btn-primary-custom d-none"
-                            id="saveButton">
+                        <button type="submit" class="btn-primary-custom d-none" id="saveButton">
                             Guardar cambios
                         </button>
 
-                        <button
-                            type="button"
-                            class="btn-secondary-custom d-none"
-                            id="cancelButton">
+                        <button type="button" class="btn-secondary-custom d-none" id="cancelButton">
                             Cancelar
                         </button>
 
@@ -363,7 +325,7 @@
         <div class="container d-flex justify-content-between flex-wrap gap-2">
             <span>© 2026 Donar Vida. Proyecto académico.</span>
 
-            <a href="donante.html" class="back-link">
+            <a href="donante.php" class="back-link">
                 Volver al panel
             </a>
         </div>
@@ -403,7 +365,7 @@
             cancelButton.classList.toggle("d-none", !enabled);
         }
 
-        editButton.addEventListener("click", function() {
+        editButton.addEventListener("click", function () {
             saveOriginalValues();
             setEditMode(true);
 
@@ -411,7 +373,7 @@
             message.className = "mt-3";
         });
 
-        cancelButton.addEventListener("click", function() {
+        cancelButton.addEventListener("click", function () {
             editableFields.forEach(field => {
                 field.value = originalValues[field.id];
             });
@@ -422,7 +384,7 @@
             message.className = "mt-3 alert alert-secondary";
         });
 
-        profileForm.addEventListener("submit", function(event) {
+        profileForm.addEventListener("submit", function (event) {
             event.preventDefault();
 
             if (!profileForm.checkValidity()) {
@@ -440,4 +402,5 @@
     </script>
 
 </body>
+
 </html>

@@ -1,4 +1,10 @@
+<?php
+require_once "backend/proteger.php";
+protegerPagina("administrador");
+?>
+
 <!DOCTYPE html>
+
 <html lang="es">
 
 <head>
@@ -28,12 +34,12 @@
             <div class="collapse d-lg-flex side-body" id="menuPanel">
                 <p class="side-rol">Panel del administrador</p>
                 <nav class="side-nav" aria-label="Panel del administrador">
-<a class="side-link" href="admin.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span>Resumen</span></a>
+<a class="side-link" href="admin.php" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span>Resumen</span></a>
 <a class="side-link" href="usuarios.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.8.7 3 2.3 3.5 5.2"/></svg><span>Usuarios y roles</span></a>
 <a class="side-link" href="reportes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V7M16 16v-8"/></svg><span>Reportes</span></a>
                 </nav>
                 <div class="side-pie">
-                    <a class="side-link" href="organizador.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h13l-3-3M19 16H6l3 3"/></svg><span>Ir al panel del organizador</span></a>
+                    <a class="side-link" href="organizador.php"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h13l-3-3M19 16H6l3 3"/></svg><span>Ir al panel del organizador</span></a>
                     <a class="side-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5"/></svg><span>Volver al sitio</span></a>
                 </div>
             </div>
@@ -75,7 +81,7 @@
                     <ul class="atajos">
                         <li><a href="usuarios.html">Usuarios y roles <span aria-hidden="true">↗</span></a></li>
                         <li><a href="reportes.html">Reportes <span aria-hidden="true">↗</span></a></li>
-                        <li><a href="organizador.html">Ver panel del organizador <span aria-hidden="true">↗</span></a></li>
+                        <li><a href="organizador.php">Ver panel del organizador <span aria-hidden="true">↗</span></a></li>
                     </ul>
                 </section>
             </div>

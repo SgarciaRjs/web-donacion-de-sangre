@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -73,14 +73,16 @@
             margin-bottom: 9px;
         }
 
-        .form-control, .form-select {
+        .form-control,
+        .form-select {
             border: 1px solid #ded6cf;
             border-radius: 3px;
             padding: 12px;
             font-size: 14px;
         }
 
-        .form-control:focus, .form-select:focus {
+        .form-control:focus,
+        .form-select:focus {
             border-color: #ad3048;
             box-shadow: 0 0 0 3px rgba(173, 48, 72, .10);
         }
@@ -130,7 +132,7 @@
     <header class="topbar">
         <div class="container d-flex justify-content-between align-items-center">
             <a href="index.html" class="brand">♥ donar<span>vida</span></a>
-            <a href="donante.html" class="btn-back">← Volver al panel</a>
+            <a href="donante.php" class="btn-back">← Volver al panel</a>
         </div>
     </header>
 
@@ -181,12 +183,7 @@
                                         Fecha de la cita
                                     </label>
 
-                                    <input
-                                        type="date"
-                                        class="form-control"
-                                        id="date"
-                                        required
-                                    >
+                                    <input type="date" class="form-control" id="date" required>
                                 </div>
 
                                 <div class="col-md-6">
@@ -253,7 +250,7 @@
                             tus citas y la información de tu cuenta.
                         </p>
 
-                        <a href="donante.html" class="btn-back d-inline-block mt-3">
+                        <a href="donante.php" class="btn-back d-inline-block mt-3">
                             Ir a mi panel →
                         </a>
                     </div>
@@ -281,7 +278,7 @@
 
         dateInput.min = localToday;
 
-        document.getElementById("appointmentForm").addEventListener("submit", function(event) {
+        document.getElementById("appointmentForm").addEventListener("submit", function (event) {
             event.preventDefault();
 
             const message = document.getElementById("message");
@@ -293,4 +290,5 @@
     </script>
 
 </body>
+
 </html>

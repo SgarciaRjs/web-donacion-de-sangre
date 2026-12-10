@@ -52,49 +52,38 @@
   });
 
   /* ---------- Formularios con validacion ---------- */
+  /* ---------- Formularios con validación ---------- */
+
   $$('form.needs-validation').forEach(function (f) {
+
+    // El formulario de campañas tendrá su propio guardado con PHP
+    if (f.id === 'formCampana') return;
+
     f.addEventListener('submit', function (e) {
+
       e.preventDefault();
       f.classList.add('was-validated');
+
       if (!f.checkValidity()) {
         var primero = $(':invalid', f);
-        if (primero) { primero.focus(); }
+        if (primero) primero.focus();
         return;
       }
-      aviso(f.getAttribute('data-ok') || 'Guardado (simulado).');
-    });
-  });
 
+      aviso(f.getAttribute('data-ok') || 'Guardado (simulado).');
+
+    });
+
+  });
   /* ---------- Formulario de campana: precarga, vista previa y horas ---------- */
   var formCampana = $('#formCampana');
   if (formCampana) {
-    var CAMPANAS = {
-      1: { nombre: 'Jornada Heredia Centro', descripcion: 'Jornada abierta a la comunidad en el centro de Heredia.', lugar: 'Salón comunal, Heredia centro', fecha: '2026-11-14', inicio: '08:00', fin: '14:00', estado: 'activa' },
-      2: { nombre: 'Campaña Universitaria de Otoño', descripcion: 'Campaña dirigida a estudiantes y personal universitario.', lugar: 'Auditorio principal del campus', fecha: '2026-11-28', inicio: '09:00', fin: '15:00', estado: 'activa' },
-      3: { nombre: 'Donación en Parque Central', descripcion: '', lugar: 'Parque Central de Heredia', fecha: '2026-12-12', inicio: '09:00', fin: '13:00', estado: 'borrador' }
-    };
-
     var f = formCampana.elements;
-    var id = new URLSearchParams(window.location.search).get('id');
-    var datos = id && CAMPANAS[id];
-
-    if (datos) {
-      f.nombre.value = datos.nombre;
-      f.descripcion.value = datos.descripcion;
-      f.lugar.value = datos.lugar;
-      f.fecha.value = datos.fecha;
-      f.inicio.value = datos.inicio;
-      f.fin.value = datos.fin;
-      f.estado.value = datos.estado;
-      $('#tituloForm').textContent = 'Editar campaña';
-      $('#descForm').textContent = 'Modifica los datos de la campaña y guarda los cambios.';
-      $('#btnGuardar').firstChild.nodeValue = 'Guardar cambios ';
-      formCampana.setAttribute('data-ok', 'Cambios guardados (simulado).');
-    } else {
+    var esEdicion = !!formCampana.querySelector('input[name="id_campana"]');
+    if (!esEdicion) {
       var hoy = new Date();
       var iso = hoy.getFullYear() + '-' + ('0' + (hoy.getMonth() + 1)).slice(-2) + '-' + ('0' + hoy.getDate()).slice(-2);
       f.fecha.min = iso;
-      formCampana.setAttribute('data-ok', 'Campaña creada (simulado).');
     }
 
     function fechaLarga(v) {
@@ -117,6 +106,17 @@
     formCampana.addEventListener('input', actualizar);
     actualizar();
   }
+  formCampana.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    formCampana.classList.add('was-validated');
+
+    if (!formCampana.checkValidity()) {
+      return;
+    }
+
+    HTMLFormElement.prototype.submit.call(formCampana);
+  });
 
   /* ---------- Registro de asistencia ---------- */
   var tAsis = $('#tablaAsistencia');
